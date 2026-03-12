@@ -1,0 +1,35 @@
+# Artists Endpoints
+# Add artist endpoints here in the future
+
+/api/artists:
+  get:
+    summary: Get all artists
+    description: Retrieve a list of all artists
+    tags:
+      - Artists
+    security: []
+    parameters:
+      - in: query
+        name: page
+        schema:
+          type: integer
+        description: Page number
+      - in: query
+        name: limit
+        schema:
+          type: integer
+        description: Items per page
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                data:
+                  type: array
+                  items:
+                    type: object

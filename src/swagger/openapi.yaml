@@ -1,0 +1,37 @@
+openapi: 3.0.0
+info:
+  title: MehndiArtists Backend API
+  version: 1.0.0
+  description: API Documentation for MehndiArtists Backend
+  contact:
+    name: MehndiArtists Team
+    email: support@mehdiartists.com
+
+servers:
+  - url: http://localhost:3001
+    description: Local Development Server
+  - url: ${{STAGING_URL}}
+    description: Staging Server
+  - url: ${{PRODUCTION_URL}}
+    description: Production Server
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Enter your JWT token
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Authentication
+    description: User authentication endpoints
+  - name: Artists
+    description: Artist management endpoints
+  - name: Bookings
+    description: Booking management endpoints
+
+paths: {}
